@@ -2,23 +2,26 @@
 
 The project is striving to grow into a fully-fledged operating system with modular architecture.
 
-**Public submodules** — the components deployed through `~/dots`:
-[herbctl](https://github.com/akinevz2/herbctl),
+**Public submodules** — the components deployed through `~/dots`. Since
+2026-12, depot carries a flattened view of every dotfiles subproject as
+top-level submodules (one level, pinned to the commits currently checked
+out in `~/dots`): [herbctl](https://github.com/akinevz2/herbctl),
 [herbstutil](https://github.com/akinevz2/herbstutil),
 [polyframes](https://github.com/akinevz2/polyframes),
 [polytags](https://github.com/akinevz2/polytags),
-[on-deploy](https://github.com/akinevz2/on-deploy).
+[on-deploy](https://github.com/akinevz2/on-deploy),
+[got-source](https://github.com/akinevz2/got-source),
+[blitch](https://github.com/akinevz2/blitch),
+[hlwmi](https://github.com/akinevz2/opencode-hlwmi),
+[opencode-engage](https://github.com/akinevz2/opencode-engage),
+[opencode-hlwm-orchestrator](https://github.com/akinevz2/opencode-hlwm-orchestrator),
+[job-search-mcp](https://github.com/ewanlimr25/job-search-mcp).
 
-Since 2026-11 these are **symlinks into the dots checkouts**, not
-depot submodules (`herbctl` → `~/dots/herbctl/.local/share/herbctl`,
-… — one working tree per project; the gitlinks and `.gitmodules`
-entries were retired). A fresh machine recreates them after `~/dots`
-is cloned and `make depends` has initialized its submodules:
+Initialize them non-recursively:
 
 ```sh
-for p in herbctl herbstutil on-deploy polyframes polytags; do
-    ln -s "$HOME/dots/$p/.local/share/$p" "$HOME/development/system/$p"
-done
+git clone https://github.com/akinevz2/depot.git ~/development/system/depot
+git -C ~/development/system/depot submodule update --init --no-recurse
 ```
 
 `publish-dots.sh` step 4 verifies/repairs the links on every publish
