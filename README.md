@@ -24,6 +24,18 @@ git clone https://github.com/akinevz2/depot.git ~/development/system/depot
 git -C ~/development/system/depot submodule update --init --no-recurse
 ```
 
+### Keeping the flattened view in sync
+
+`scripts/flatten-sync.sh` (also `make depot-flatten`, append `PUSH=1` to
+push) re-pins depot's top-level submodules from the live `~/dots`
+checkout: it rewrites `.gitmodules`, re-pins every gitlink to the exact
+commit `~/dots` currently has checked out, moves local checkouts along
+(`submodule update --init`, non-recursive), and commits as
+`flatten-sync: … (~/dots@<sha>)`. Run it after any `~/dots` submodule
+bump — on a clean depot tree; it refuses on a dirty one. Override the
+source checkout with `DOTS=<path>`.
+```
+
 `publish-dots.sh` step 4 verifies/repairs the links on every publish
 run — a missing link is self-healed there.
 

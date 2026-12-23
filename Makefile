@@ -35,7 +35,10 @@ GIT_DIRS := $(filter-out $(EXCLUDE),$(GIT_DIRS))
 # --- Targets ----------------------------------------------------------------
 
 .DEFAULT_GOAL := help
-.PHONY: down status update help depot-update depot-freshness depot-registry
+.PHONY: down status update help depot-update depot-freshness depot-registry depot-flatten
+
+depot-flatten:  ## Re-pin depot's top-level submodules from the live ~/dots checkout (scripts/flatten-sync.sh); append PUSH=1 to also push
+	@scripts/flatten-sync.sh $(if $(PUSH),--push)
 
 depot-update:  ## Sync every depot part like ~/dots' submodule walk: skip uncommitted checkouts, fetch, reattach to the tracked branch, fast-forward
 	@failed=0; \
