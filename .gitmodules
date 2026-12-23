@@ -1,0 +1,40 @@
+[submodule "polyframes"]
+	path = polyframes
+	url = https://github.com/akinevz2/polyframes
+	branch = main
+[submodule "herbstutil"]
+	path = herbstutil
+	url = https://github.com/akinevz2/herbstutil
+	branch = main
+[submodule "on-deploy"]
+	path = on-deploy
+	url = https://github.com/akinevz2/on-deploy.git
+	branch = main
+[submodule "herbctl"]
+	path = herbctl
+	url = https://github.com/akinevz2/herbctl.git
+	branch = main
+[submodule "got-source"]
+	path = got-source
+	url = https://github.com/akinevz2/got-source.git
+	branch = main
+[submodule "polytags"]
+	path = polytags
+	url = https://github.com/akinevz2/polytags.git
+[submodule "job-search-mcp"]
+	path = job-search-mcp
+	url = https://github.com/ewanlimr25/job-search-mcp
+[submodule "opencode-hlwm-orchestrator"]
+	path = opencode-hlwm-orchestrator
+	url = https://github.com/akinevz2/opencode-hlwm-orchestrator
+[submodule "opencode-engage"]
+	path = opencode-engage
+	url = https://github.com/akinevz2/opencode-engage
+	branch = main
+[submodule "blitch"]
+	path = blitch
+	url = https://github.com/akinevz2/blitch.git
+	branch = main
+[submodule "hlwmi"]
+	path = hlwmi
+	url = https://github.com/akinevz2/opencode-hlwmi.git
