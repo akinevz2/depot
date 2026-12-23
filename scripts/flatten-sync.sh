@@ -17,14 +17,14 @@ DOTS="${DOTS:-$HOME/dots}"
 PUSH=0
 [ "${1:-}" = "--push" ] && PUSH=1
 
-cd "$(git rev-parse --show-toplevel 2>/dev/null || echo "$(dirname "$0")/..")"
+# anchor to the depot checkout that owns this script, NOT to whatever
+# directory the caller happened to be standing in
+cd "$(dirname "$(readlink -f "$0")")/.." || exit 1
 
 [ -d "$DOTS" ] || { echo "fatal: $DOTS is not a directory" >&2; exit 1; }
-[ -z "$(git status --porcelain)" ] || die_dirty=1
-if [ "${die_dirty:-0}" = 1 ]; then
-    echo "fatal: depot tree is dirty" >&2
-    exit 1
-fi
+# submodule worktrees legitimately lag the pins a sync is about to move —
+# only genuine top-level dirt blocks a sync
+[ -z "$(git status --porcelain --ignore-submodules=all)" ] || { echo "fatal: depot tree is dirty" >&2; exit 1; }
 
 DOTS_SHA=$(git -C "$DOTS" rev-parse --short HEAD)
 
